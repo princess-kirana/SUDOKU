@@ -24,6 +24,8 @@ jobs:
           npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
           echo '{"appId":"com.kiranacantik.sudoku","appName":"Kirana Sudoku","webDir":"www"}' > capacitor.config.json
           npx cap add android
+      - name: Pasang alat gambar
+        run: sudo apt-get update && sudo apt-get install -y imagemagick
       - name: Ikon, izin mikrofon, nomor versi
         run: |
           grep -o 'id="logo" src="data:image/jpeg;base64,[^"]*' index.html | sed 's/.*base64,//' | base64 -d > icon.jpg
